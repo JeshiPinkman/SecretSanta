@@ -8,7 +8,7 @@ import hmac
 #st.write("Secrets available:",list(st.secrets["participant_pins"].keys()))
 
 scopes = [
-    "https://www.googleapis.com/auth/spreadsheets"
+    "https://www.googleapis.com/auth/spreadsheets",
     "https://www.googleapis.com/auth/drive"
 ]
 if "gcp_service_account" in st.secrets:
