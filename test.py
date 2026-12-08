@@ -9,9 +9,12 @@ import hmac
 
 scopes = [
     "https://www.googleapis.com/auth/spreadsheets"
+    "https://www.googleapis.com/auth/drive"
 ]
-
-creds = Credentials.from_service_account_file("credentials.json",scopes = scopes)           
+if "gcp_service_account" in st.secrets:
+    creds = Credentials.from_service_account_file(st.secrets["gcp_service_account"],scopes = scopes)
+else:
+    creds = Credentials.from_service_account_file("credentials.json",scopes = scopes)           
 client = gspread.authorize(creds)       #client authorization
 
 sheets_id = "1qaWsqIZjAkcv0IQUksoqyWr8-kI2mDr2c-HmHB07qzc"
