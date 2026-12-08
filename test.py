@@ -12,7 +12,7 @@ scopes = [
     "https://www.googleapis.com/auth/drive"
 ]
 if "gcp_service_account" in st.secrets:
-    creds = Credentials.from_service_account_file(st.secrets["gcp_service_account"],scopes = scopes)
+    creds = Credentials.from_service_account_info(dict(st.secrets["gcp_service_account"]),scopes = scopes)
 else:
     creds = Credentials.from_service_account_file("credentials.json",scopes = scopes)           
 client = gspread.authorize(creds)       #client authorization
